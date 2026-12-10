@@ -8,3 +8,5 @@ Demo screens show a fictional company, Northwind Payments, and fictional people.
 
 `images/v1-receipt-still.png` is a still version of `images/v1-receipt.gif`, for places that do not
 play GIFs.
+
+To install and try ChangeProof, see [TRY.md](TRY.md).
