@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChangeProof auditor packet: Test Bank, Jul 1 to Sep 30, 2026</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root { color-scheme: light; }
+  html { font-family: Georgia, "Times New Roman", serif; font-size: 11pt; line-height: 1.45; color: #161616; background: #fff; }
+  body { margin: 0 auto; max-width: 820px; padding: 24px 16px; }
+  h1, h2, h3, h4 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.2; margin: 1.4em 0 0.5em; }
+  h1 { font-size: 24pt; margin-top: 0; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #c9c9c9; padding-bottom: 4px; }
+  h3 { font-size: 12pt; text-transform: uppercase; letter-spacing: 0.04em; color: #444; }
+  h4 { font-size: 11pt; margin: 1em 0 0.3em; }
+  code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 9.5pt; background: #f3f3f3; padding: 0 3px; overflow-wrap: anywhere; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0.4em 0; }
+  dt { font-weight: 600; font-family: Helvetica, Arial, sans-serif; font-size: 9.5pt; color: #555; }
+  dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 0.4em 0 0.8em; }
+  th, td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #e2e2e2; vertical-align: top; }
+  th { font-family: Helvetica, Arial, sans-serif; font-size: 9pt; color: #555; }
+  .badge { display: inline-block; font-family: Helvetica, Arial, sans-serif; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.03em; padding: 1px 7px; border-radius: 3px; border: 1px solid; vertical-align: middle; }
+  .ok { color: #0b5a2a; border-color: #0b5a2a; background: #e8f5ec; }
+  .control { color: #0a4a8a; border-color: #0a4a8a; background: #e6f0fb; }
+  .exception { color: #7a4b00; border-color: #7a4b00; background: #fff3e0; }
+  .incomplete { color: #5a4a00; border-color: #8a7200; background: #fbf5d6; }
+  .gap { color: #8b1111; border-color: #8b1111; background: #fcebeb; }
+  .na { color: #666; border-color: #999; background: #f2f2f2; }
+  .grade { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; font-weight: 700; margin-right: 6px; }
+  .muted { color: #666; }
+  .src { color: #666; font-size: 9pt; }
+  .timeline { list-style: none; padding-left: 0; border-left: 2px solid #c9c9c9; margin-left: 6px; }
+  .timeline li { position: relative; padding: 2px 0 6px 16px; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #161616; }
+  .timeline time { font-family: Menlo, Consolas, monospace; font-size: 9pt; color: #444; margin-right: 6px; }
+  .rule { margin: 0.6em 0 0.9em; padding-left: 10px; border-left: 3px solid #e2e2e2; }
+  .cover .totals { display: flex; gap: 24px; flex-wrap: wrap; }
+  .change { page-break-before: always; break-before: page; }
+  .cover, .appendix, .unmatched { page-break-after: auto; }
+  .controls { page-break-before: always; }
+  .controls .source { margin-top: -4pt; font-size: 9.5pt; color: #4a4a4a; }
+  .controls .scope { font-size: 9.5pt; color: #333; border: 1px solid #c9c9c9; padding: 6pt 8pt; background: #f6f6f6; }
+  .controls .cols { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 8pt; color: #666; }
+  .controls td:first-child { white-space: nowrap; }
+  footer { margin-top: 32px; font-size: 9pt; color: #666; border-top: 1px solid #c9c9c9; padding-top: 8px; }
+  .demo-banner { position: fixed; top: 0; left: 0; right: 0; z-index: 10; margin: 0; padding: 6px 16px; text-align: center; font-family: Helvetica, Arial, sans-serif; font-size: 11pt; font-weight: 700; letter-spacing: 0.08em; color: #fff; background: #8b1111; border-bottom: 3px solid #5c0a0a; }
+  body.has-demo-banner { padding-top: 56px; }
+  @media print { body { padding: 0; max-width: none; } a { color: inherit; text-decoration: none; } }
+  @media print { .demo-banner { position: fixed; top: 0; display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; } body.has-demo-banner { padding-top: 40px; } @page { margin-top: 24mm; } }
+</style>
+</head>
+<body class="has-demo-banner">
+<div class="demo-banner" role="note">DEMO DATA, NOT EVIDENCE</div>
+<section class="cover">
+  <h1>ChangeProof auditor packet</h1>
+  <dl>
+    <dt>Organization</dt><dd>Test Bank</dd>
+    <dt>Period (UTC)</dt><dd>Jul 1 to Sep 30, 2026</dd>
+    <dt>Policy version</dt><dd>2026.07, effective from Jul 1, 2026</dd>
+    <dt>Sampling method</dt><dd>Random sample of 25 from 41, seeded PRNG (sfc32) with seed SHA-256(&quot;6690cbb8-1eee-4410-9456-7aed3b9a5034&quot;)</dd>
+    <dt>Sampling seed</dt><dd><code>cb6b26b014a35a163b946b3a0a2e99a968037728c1e314130d804ef1e8a49f27</code></dd>
+    <dt>Generated at</dt><dd>Dec 20, 2026, 16:24 UTC</dd>
+    <dt>Population</dt><dd>41 changes in period; 25 in this packet</dd>
+    <dt>Merged, not deployed</dt><dd>2 pull requests merged in the period without a production deployment</dd>
+    <dt>Demo data</dt><dd><strong>25 of the 25 changes in this packet and 41 of the 41 in the population come from the demo data loader. They are illustrations, not evidence.</strong></dd>
+  </dl>
+  <p class="demo-note"><strong>DEMO DATA, NOT EVIDENCE.</strong> This packet contains 25 demo rows. Demo records are generated by ChangeProof to show the format and must not be presented to an auditor as evidence of any real change.</p>
+  <h3>Population totals by status</h3>
+  <table><thead><tr><th>Complete</th><th>Controlled</th><th>Exception</th><th>Gap</th><th>Incomplete</th></tr></thead><tbody><tr><td>29</td><td>3</td><td>1</td><td>4</td><td>4</td></tr></tbody></table>
+  <h3>Population totals by grade</h3>
+  <table><thead><tr><th>Grade A</th><th>Grade B</th><th>Grade C</th></tr></thead><tbody><tr><td>38</td><td>2</td><td>1</td></tr></tbody></table>
+  <h3>How to read this packet</h3>
+  <p>Each change section shows the chain from work item to production, every policy rule with its machine code and plain-language reason, and the evidence each rule relied on with its source and timestamp. The grade measures the approval and timing evidence (rules R2, R3, R4 and R6), which is what an auditor challenges. Grade A means every approval and timestamp comes from a provider event with an exact timestamp. Grade B means at least one was observed by a scheduled poll of Teamwork Graph. Grade C means a direct deployment with no pull request, or evidence inferred from an issue key. Link provenance is reported separately: it states how the pull request was tied to its work item and to its deployment (provider event, Teamwork Graph, or inferred from an issue key, which is how Atlassian's own development panel links them) and never changes the grade. No rule result comes from a language model.</p>
+  <h3>Policy in force</h3>
+  <dl>
+    <dt>Default tier</dt><dd>High</dd>
+    <dt>Tier rules</dt><dd>Low-risk label: Low tier; Documentation: Low tier; Web app styling: Low tier</dd>
+    <dt>Emergency label</dt><dd>Changes labeled emergency may be approved after the fact, within 2 business days</dd>
+    <dt>Weekly review</dt><dd>10 percent of changes, at least 3 changes, from a pool of 4 reviewers</dd>
+    <dt>Agent accounts</dt><dd>Work item agent (agent, 712020:demo-work-item-agent); Coding agent bot (agent, 712020:demo-coding-agent-bot)</dd>
+    <dt>Requester may approve</dt><dd>Not checked</dd>
+    <dt>AI reviewers</dt><dd>Northwind AI Reviewer (bot, 712020:demo-ai-reviewer)</dd>
+  </dl>
+  <h3>Changes in this packet</h3>
+  <table><thead><tr><th>#</th><th>Change</th><th>Status</th><th>Grade</th><th>Work item link</th><th>Deployment link</th><th>Deployed</th></tr></thead><tbody><tr><td>1</td><td><a href="#change-bitbucket:northwind/ledger-service#149">#149 Reconcile pending settlements nightly</a></td><td><span class="badge incomplete">Incomplete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 3, 2026, 12:46 UTC</td></tr><tr><td>2</td><td><a href="#change-bitbucket:northwind/ledger-service#151">#151 Fix rounding in multi-currency ledger entries</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 10, 2026, 13:39 UTC</td></tr><tr><td>3</td><td><a href="#change-bitbucket:northwind/ledger-service#162">#162 Batch-insert journal entries</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 11, 2026, 14:13 UTC</td></tr><tr><td>4</td><td><a href="#change-bitbucket:northwind/ledger-service#164">#164 Nightly ledger integrity checker</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 19, 2026, 14:12 UTC</td></tr><tr><td>5</td><td><a href="#change-bitbucket:northwind/ledger-service#167">#167 Add dispute reason codes to ledger entries</a></td><td><span class="badge ok">Complete</span></td><td>B</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 26, 2026, 13:20 UTC</td></tr><tr><td>6</td><td><a href="#change-bitbucket:northwind/ledger-service#172">#172 Generate the monthly close report</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 10, 2026, 12:52 UTC</td></tr><tr><td>7</td><td><a href="#change-bitbucket:northwind/payments-api#314">#314 Add idempotency key to refund endpoint</a></td><td><span class="badge incomplete">Incomplete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 2, 2026, 13:28 UTC</td></tr><tr><td>8</td><td><a href="#change-bitbucket:northwind/payments-api#317">#317 Validate IBAN country codes on payout creation</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 8, 2026, 14:16 UTC</td></tr><tr><td>9</td><td><a href="#change-bitbucket:northwind/payments-api#320">#320 Retry webhook delivery with exponential backoff</a></td><td><span class="badge gap">Gap</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 15, 2026, 12:27 UTC</td></tr><tr><td>10</td><td><a href="#change-bitbucket:northwind/payments-api#324">#324 Migrate payouts to the new fee schedule</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 21, 2026, 14:20 UTC</td></tr><tr><td>11</td><td><a href="#change-bitbucket:northwind/payments-api#337">#337 Rotate webhook signing keys</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 21, 2026, 13:29 UTC</td></tr><tr><td>12</td><td><a href="#change-bitbucket:northwind/payments-api#339">#339 Add Apple Pay merchant domain verification</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 2, 2026, 12:18 UTC</td></tr><tr><td>13</td><td><a href="#change-bitbucket:northwind/payments-api#340">#340 Enforce TLS 1.3 on the partner API</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 9, 2026, 12:09 UTC</td></tr><tr><td>14</td><td><a href="#change-bitbucket:northwind/payments-api#342">#342 Add buy-now-pay-later provider adapter</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 29, 2026, 15:04 UTC</td></tr><tr><td>15</td><td><a href="#change-bitbucket:northwind/web-app#530">#530 Update checkout button copy and spacing</a></td><td><span class="badge incomplete">Incomplete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 7, 2026, 13:30 UTC</td></tr><tr><td>16</td><td><a href="#change-bitbucket:northwind/web-app#531">#531 Refresh merchant onboarding docs</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 9, 2026, 13:11 UTC</td></tr><tr><td>17</td><td><a href="#change-bitbucket:northwind/web-app#534">#534 Localize pricing page for de-DE</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Jul 28, 2026, 15:00 UTC</td></tr><tr><td>18</td><td><a href="#change-bitbucket:northwind/web-app#535">#535 Tidy CSS custom properties in the theme</a></td><td><span class="badge control">Controlled</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 5, 2026, 13:15 UTC</td></tr><tr><td>19</td><td><a href="#change-bitbucket:northwind/web-app#536">#536 Fix flaky checkout end-to-end test</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Aug 20, 2026, 13:17 UTC</td></tr><tr><td>20</td><td><a href="#change-bitbucket:northwind/web-app#541">#541 Update footer links and legal copy</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 22, 2026, 14:09 UTC</td></tr><tr><td>21</td><td><a href="#change-bitbucket:northwind/web-app#543">#543 Style guide: spacing tokens</a></td><td><span class="badge control">Controlled</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 24, 2026, 12:42 UTC</td></tr><tr><td>22</td><td><a href="#change-bitbucket:northwind/web-app#545">#545 Fix typo in the refund confirmation email</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 24, 2026, 12:42 UTC</td></tr><tr><td>23</td><td><a href="#change-bitbucket:northwind/web-app#548">#548 Refactor theme tokens for dark mode</a></td><td><span class="badge control">Controlled</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 29, 2026, 13:43 UTC</td></tr><tr><td>24</td><td><a href="#change-bitbucket:northwind/web-app#549">#549 Fix typo on the 404 page</a></td><td><span class="badge ok">Complete</span></td><td>A</td><td>Inferred from issue key</td><td>Demo data</td><td>Sep 30, 2026, 12:17 UTC</td></tr><tr><td>25</td><td><a href="#change-direct:payments-api-prod-193">Direct deployment to Production</a></td><td><span class="badge gap">Gap</span></td><td>C</td><td>none</td><td>none</td><td>Aug 25, 2026, 11:40 UTC</td></tr></tbody></table>
+</section>
+<section class="controls">
+  <h2>How this evidence maps to your controls</h2>
+  <p>Each row names a control, says in plain words what it asks, and lists the ChangeProof rules whose results in this packet are evidence for it. Direct means the rule tests what the control asks; supporting means it is one part of what the control asks. Under each rule, in grey, are the columns of the population CSV that hold its evidence. The wording of each control is a summary; cite the source text.</p>
+  <h3>DORA</h3>
+  <p class="source">Regulation (EU) 2022/2554, and its RTS, Delegated Regulation (EU) 2024/1774</p>
+  <table><thead><tr><th>Control</th><th>What it asks</th><th>Evidence in this packet</th><th>Fit</th><th>Not covered</th></tr></thead><tbody><tr><td>Art. 9(4)(e)</td><td>ICT changes are recorded, tested, assessed, approved, implemented and verified.</td><td>R1 Authorized<br><span class="cols">work_items, link_work_item, r1_code</span><br>R3 Approved before merge<br><span class="cols">merged_at, r3_code</span><br>R4 Deployed what was approved<br><span class="cols">deployment_id, environment, deployed_at, r4_code</span></td><td>Direct</td><td>Testing and assessment are not covered.</td></tr><tr><td>RTS Art. 17(1)(b)</td><td>Changes are approved by a function independent of the functions that request and implement them.</td><td>R2 Independent review<br><span class="cols">author, prompter, independent_approvers, r2_code</span></td><td>Direct</td><td>R2 excludes the author, anyone who pushed commits, and the person who prompted a coding agent; it does not check the person who requested the work. It compares people, not functions.</td></tr><tr><td>RTS Art. 17(1)(g)</td><td>Emergency changes are approved after they are implemented.</td><td>R6 Emergency path<br><span class="cols">r6_code</span></td><td>Direct</td><td></td></tr></tbody></table>
+  <h3>SOC 2</h3>
+  <p class="source">AICPA Trust Services Criteria (2017, revised points of focus 2022)</p>
+  <table><thead><tr><th>Control</th><th>What it asks</th><th>Evidence in this packet</th><th>Fit</th><th>Not covered</th></tr></thead><tbody><tr><td>CC8.1</td><td>Changes are authorized, designed, developed, documented, tested, approved and implemented.</td><td>R1 Authorized<br><span class="cols">work_items, link_work_item, r1_code</span><br>R3 Approved before merge<br><span class="cols">merged_at, r3_code</span><br>R4 Deployed what was approved<br><span class="cols">deployment_id, environment, deployed_at, r4_code</span></td><td>Direct</td><td>Design, development, documentation and testing are not covered.</td></tr><tr><td>CC8.1, segregation of duties</td><td>The people who approve a change are not the people who made it.</td><td>R2 Independent review<br><span class="cols">author, prompter, independent_approvers, r2_code</span><br>R6 Emergency path<br><span class="cols">r6_code</span></td><td>Supporting</td><td></td></tr><tr><td>CC8.1, compensating control</td><td>Where an AI reviewer approves a low-risk change, a person reviews a sample of those changes.</td><td>R5 Tier policy<br><span class="cols">tier, r5_code</span></td><td>Supporting</td><td>A Controlled result is a compensating control your team adopts and justifies to its auditor, not independent review; COSO’s guidance on generative AI (Feb 2026) names risk-based sampling as one form of human review.</td></tr></tbody></table>
+  <h3>What these receipts do not cover</h3>
+  <p>No receipt covers testing, impact assessment, back-out plans or release sign-off. ChangeProof gives supporting evidence for these controls, not certification against them.</p>
+</section>
+<article class="change" id="change-bitbucket:northwind/ledger-service#149">
+  <header>
+    <h2>1. <span class="badge incomplete">Incomplete</span> <span class="grade">Grade A</span> #149 Reconcile pending settlements nightly</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#149</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#149 Reconcile pending settlements nightly</dd>
+      <dt>Author</dt><dd>Amara Okonkwo (human, 712020:demo-amara-okonkwo)</dd>
+      <dt>Work items</dt><dd>NWP-405</dd>
+      <dt>Deployment</dt><dd>Production at Jul 3, 2026, 12:46 UTC (<code>ledger-service-prod-65</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 1, 2026, 12:34:50 UTC</time> <strong>Work item NWP-405 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 1, 2026, 13:06:45 UTC</time> <strong>Work item NWP-405 assigned to Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 2, 2026, 09:13:41 UTC</time> <strong>Commit 5561733eb26d7f3c423675714cc91fbc776689fd by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">Reconcile pending settlements nightly</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 2, 2026, 09:33:41 UTC</time> <strong>Pull request opened by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">northwind/ledger-service, branch feature/NWP-405-reconcile-pending-settlements-nightly: Reconcile pending settlements nightly</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 3, 2026, 09:22:33 UTC</time> <strong>Commit d72c5ea68746bfd1f83d31530e0e3f0318fad13d by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 3, 2026, 09:22:33 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 3, 2026, 10:41:57 UTC</time> <strong>Approved by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 3, 2026, 12:15:45 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit c797effc12cbe6e2e376c62d78659a13c2d396a8</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 3, 2026, 12:46:40 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-65, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-405 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#149</code></td><td>Jul 3, 2026, 12:15:45 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-405</code></td><td>Jul 1, 2026, 12:34:50 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Felix Brandt approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Jul 3, 2026, 10:41:57 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 3, 2026, 09:22:33 UTC</td><td>Demo data</td></tr><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Jul 3, 2026, 10:41:57 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#149</code></td><td>Jul 3, 2026, 12:15:45 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge incomplete">Unknown</span> R4 Deployed what was approved <code>RANGE_UNANCHORED</code></h4>
+  <p>ChangeProof does not know the previous successful deployment to Production, so it cannot tell which commits ledger-service-prod-65 shipped or confirm they include the approved code.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>c797effc12cbe6e2e376c62d78659a13c2d396a8</code></td><td>Jul 3, 2026, 12:15:45 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-65</code></td><td>Jul 3, 2026, 12:46:40 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-65</code></td><td>Jul 3, 2026, 12:46:40 UTC</td><td>Demo data</td></tr><tr><td>Previous successful deployment to this environment unknown</td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Jul 3, 2026, 10:41:57 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/ledger-service#151">
+  <header>
+    <h2>2. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #151 Fix rounding in multi-currency ledger entries</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#151</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#151 Fix rounding in multi-currency ledger entries</dd>
+      <dt>Author</dt><dd>Felix Brandt (human, 712020:demo-felix-brandt)</dd>
+      <dt>Work items</dt><dd>NWP-418</dd>
+      <dt>Deployment</dt><dd>Production at Jul 10, 2026, 13:39 UTC (<code>ledger-service-prod-66</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 8, 2026, 12:27:11 UTC</time> <strong>Work item NWP-418 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 8, 2026, 13:02:25 UTC</time> <strong>Work item NWP-418 assigned to Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">by Felix Brandt (human, 712020:demo-felix-brandt)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 9, 2026, 10:04:36 UTC</time> <strong>Commit eb30e79cac87737647662b59588a13117c8fe0dd by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">Fix rounding in multi-currency ledger entries</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 9, 2026, 10:44:03 UTC</time> <strong>Pull request opened by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">northwind/ledger-service, branch feature/NWP-418-fix-rounding-in-multi-currency: Fix rounding in multi-currency ledger entries</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 10, 2026, 09:32:05 UTC</time> <strong>Commit 2a73870b6e964570cb9c647e80afb6cbb2563655 by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 10, 2026, 09:32:05 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 10, 2026, 12:02:41 UTC</time> <strong>Approved by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 10, 2026, 13:01:49 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit c4480b2fa509564701583ca6f7097716cb5c468f</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 10, 2026, 13:39:58 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-66, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-418 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#151</code></td><td>Jul 10, 2026, 13:01:49 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-418</code></td><td>Jul 8, 2026, 12:27:11 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Amara Okonkwo approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 10, 2026, 12:02:41 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 10, 2026, 09:32:05 UTC</td><td>Demo data</td></tr><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 10, 2026, 12:02:41 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#151</code></td><td>Jul 10, 2026, 13:01:49 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit c4480b2fa509564701583ca6f7097716cb5c468f.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>c4480b2fa509564701583ca6f7097716cb5c468f</code></td><td>Jul 10, 2026, 13:01:49 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-66</code></td><td>Jul 10, 2026, 13:39:58 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-66</code></td><td>Jul 10, 2026, 13:39:58 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>ledger-service-prod-65</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 10, 2026, 12:02:41 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/ledger-service#162">
+  <header>
+    <h2>3. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #162 Batch-insert journal entries</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#162</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#162 Batch-insert journal entries</dd>
+      <dt>Author</dt><dd>Coding agent bot (agent, 712020:demo-coding-agent-bot)</dd>
+      <dt>Work items</dt><dd>NWP-456</dd>
+      <dt>Deployment</dt><dd>Production at Aug 11, 2026, 14:13 UTC (<code>ledger-service-prod-70</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: AUTHOR_IS_AGENT, COMMIT_TRAILER, ASSIGNED_TO_AGENT; agent: 712020:demo-coding-agent-bot; prompter: Felix Brandt (human, 712020:demo-felix-brandt), the person who assigned the work item to the agent</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 5, 2026, 12:12:31 UTC</time> <strong>Work item NWP-456 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 5, 2026, 12:38:16 UTC</time> <strong>Work item NWP-456 assigned to Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">by Felix Brandt (human, 712020:demo-felix-brandt)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 10, 2026, 10:40:16 UTC</time> <strong>Work item NWP-456 assigned to Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">by Felix Brandt (human, 712020:demo-felix-brandt)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 10, 2026, 10:53:02 UTC</time> <strong>Commit 833f563b7a85cdcce308975d1a81a553449977c0 by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">Batch-insert journal entries</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 10, 2026, 11:16:10 UTC</time> <strong>Pull request opened by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">northwind/ledger-service, branch agent/NWP-456-batch-insert-journal-entries: Batch-insert journal entries</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 10, 2026, 12:35:49 UTC</time> <strong>Commit 0d0e5e9fd38dbe7808563e537bd19940c1ca352d by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 11, 2026, 09:24:02 UTC</time> <strong>Commit 1f43d982a35dff3043661d2ba714b8b63b42af26 by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 11, 2026, 09:24:02 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 11, 2026, 12:44:14 UTC</time> <strong>Approved by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 11, 2026, 13:41:30 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 5a32573f590cda9d8ad458046f587801a497d8d8</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 11, 2026, 14:13:59 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-70, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-456 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#162</code></td><td>Aug 11, 2026, 13:41:30 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-456</code></td><td>Aug 5, 2026, 12:12:31 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Amara Okonkwo approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 11, 2026, 12:44:14 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 11, 2026, 09:24:02 UTC</td><td>Demo data</td></tr><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 11, 2026, 12:44:14 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#162</code></td><td>Aug 11, 2026, 13:41:30 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 5a32573f590cda9d8ad458046f587801a497d8d8.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>5a32573f590cda9d8ad458046f587801a497d8d8</code></td><td>Aug 11, 2026, 13:41:30 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-70</code></td><td>Aug 11, 2026, 14:13:59 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-70</code></td><td>Aug 11, 2026, 14:13:59 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>ledger-service-prod-69</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 11, 2026, 12:44:14 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/ledger-service#164">
+  <header>
+    <h2>4. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #164 Nightly ledger integrity checker</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#164</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#164 Nightly ledger integrity checker</dd>
+      <dt>Author</dt><dd>Amara Okonkwo (human, 712020:demo-amara-okonkwo)</dd>
+      <dt>Work items</dt><dd>NWP-465</dd>
+      <dt>Deployment</dt><dd>Production at Aug 19, 2026, 14:12 UTC (<code>ledger-service-prod-71</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 14, 2026, 10:14:42 UTC</time> <strong>Work item NWP-465 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 14, 2026, 10:41:30 UTC</time> <strong>Work item NWP-465 assigned to Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 18, 2026, 10:12:17 UTC</time> <strong>Commit 9deb053d211f64da0890759bb99ce5235676dbbf by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">Nightly ledger integrity checker</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 18, 2026, 10:24:41 UTC</time> <strong>Pull request opened by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">northwind/ledger-service, branch feature/NWP-465-nightly-ledger-integrity-checker: Nightly ledger integrity checker</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 18, 2026, 11:23:38 UTC</time> <strong>Commit 15f444b85b04d573e32e29289012d696e8e5de8c by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 10:18:57 UTC</time> <strong>Commit 21bb18c48df48b6bbd49b6ea8c6d4cd02e4d056f by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 10:18:57 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 11:46:25 UTC</time> <strong>Approved by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 13:33:28 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit f347f30eb461e27419830a1dc0d41b014c9664bb</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 14:12:57 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-71, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-465 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#164</code></td><td>Aug 19, 2026, 13:33:28 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-465</code></td><td>Aug 14, 2026, 10:14:42 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Felix Brandt approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Aug 19, 2026, 11:46:25 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 19, 2026, 10:18:57 UTC</td><td>Demo data</td></tr><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Aug 19, 2026, 11:46:25 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#164</code></td><td>Aug 19, 2026, 13:33:28 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit f347f30eb461e27419830a1dc0d41b014c9664bb.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>f347f30eb461e27419830a1dc0d41b014c9664bb</code></td><td>Aug 19, 2026, 13:33:28 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-71</code></td><td>Aug 19, 2026, 14:12:57 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-71</code></td><td>Aug 19, 2026, 14:12:57 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>ledger-service-prod-70</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Aug 19, 2026, 11:46:25 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/ledger-service#167">
+  <header>
+    <h2>5. <span class="badge ok">Complete</span> <span class="grade">Grade B</span> #167 Add dispute reason codes to ledger entries</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#167</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#167 Add dispute reason codes to ledger entries</dd>
+      <dt>Author</dt><dd>Felix Brandt (human, 712020:demo-felix-brandt)</dd>
+      <dt>Work items</dt><dd>NWP-472</dd>
+      <dt>Deployment</dt><dd>Production at Aug 26, 2026, 13:20 UTC (<code>ledger-service-prod-72</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 21, 2026, 11:36:14 UTC</time> <strong>Work item NWP-472 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 21, 2026, 11:59:58 UTC</time> <strong>Work item NWP-472 assigned to Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">by Felix Brandt (human, 712020:demo-felix-brandt)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 25, 2026, 10:30:33 UTC</time> <strong>Commit 3703f18b928b82ffdeaa1ae2c020e3fc25c2d36f by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">Add dispute reason codes to ledger entries</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 25, 2026, 11:14:28 UTC</time> <strong>Pull request opened by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">northwind/ledger-service, branch feature/NWP-472-add-dispute-reason-codes-to: Add dispute reason codes to ledger entries</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 26, 2026, 10:15:35 UTC</time> <strong>Commit 4169dd75ed02b01da0c7225884a77c9931ac6381 by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 26, 2026, 10:15:35 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 26, 2026, 11:31:29 UTC</time> <strong>Approved by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 26, 2026, 12:23:24 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 7470c28f65035a093e5120e86c743c32d393cafd</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 26, 2026, 13:20:57 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-72, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-472 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#167</code></td><td>Aug 26, 2026, 12:23:24 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-472</code></td><td>Aug 21, 2026, 11:36:14 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Amara Okonkwo approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 26, 2026, 11:31:29 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 26, 2026, 10:15:35 UTC</td><td>Demo data</td></tr><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 26, 2026, 11:31:29 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#167</code></td><td>Aug 26, 2026, 12:23:24 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 7470c28f65035a093e5120e86c743c32d393cafd.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>7470c28f65035a093e5120e86c743c32d393cafd</code></td><td>Aug 26, 2026, 12:23:24 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-72</code></td><td>Aug 26, 2026, 13:20:57 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-72</code></td><td>Aug 26, 2026, 13:20:57 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>ledger-service-prod-71</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Aug 26, 2026, 11:31:29 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/ledger-service#172">
+  <header>
+    <h2>6. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #172 Generate the monthly close report</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/ledger-service#172</code></dd>
+      <dt>Repository</dt><dd>northwind/ledger-service</dd>
+      <dt>Pull request</dt><dd>#172 Generate the monthly close report</dd>
+      <dt>Author</dt><dd>Coding agent bot (agent, 712020:demo-coding-agent-bot)</dd>
+      <dt>Work items</dt><dd>NWP-490</dd>
+      <dt>Deployment</dt><dd>Production at Sep 10, 2026, 12:52 UTC (<code>ledger-service-prod-74</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: AUTHOR_IS_AGENT, COMMIT_TRAILER, ASSIGNED_TO_AGENT; agent: 712020:demo-coding-agent-bot; prompter: Amara Okonkwo (human, 712020:demo-amara-okonkwo), the person who assigned the work item to the agent</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 8, 2026, 10:44:51 UTC</time> <strong>Work item NWP-490 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 8, 2026, 10:54:07 UTC</time> <strong>Work item NWP-490 assigned to Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <span class="muted">by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 9, 2026, 08:29:33 UTC</time> <strong>Work item NWP-490 assigned to Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 9, 2026, 08:41:40 UTC</time> <strong>Commit bb6e24c8dbbf123d9eb5cecd0145a4745dc3daf1 by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">Generate the monthly close report</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 9, 2026, 09:20:05 UTC</time> <strong>Pull request opened by Coding agent bot (agent, 712020:demo-coding-agent-bot)</strong> <span class="muted">northwind/ledger-service, branch agent/NWP-490-generate-the-monthly-close-report: Generate the monthly close report</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 9, 2026, 09:20:05 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 10, 2026, 10:31:41 UTC</time> <strong>Approved by Felix Brandt (human, 712020:demo-felix-brandt)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 10, 2026, 12:24:19 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 4b7f91a0b8606ec9122eb3ded282616d5c279915</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 10, 2026, 12:52:03 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment ledger-service-prod-74, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-490 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/ledger-service#172</code></td><td>Sep 10, 2026, 12:24:19 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-490</code></td><td>Sep 8, 2026, 10:44:51 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Felix Brandt approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Sep 10, 2026, 10:31:41 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 9, 2026, 09:20:05 UTC</td><td>Demo data</td></tr><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Sep 10, 2026, 10:31:41 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/ledger-service#172</code></td><td>Sep 10, 2026, 12:24:19 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 4b7f91a0b8606ec9122eb3ded282616d5c279915.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>4b7f91a0b8606ec9122eb3ded282616d5c279915</code></td><td>Sep 10, 2026, 12:24:19 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>ledger-service-prod-74</code></td><td>Sep 10, 2026, 12:52:03 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>ledger-service-prod-74</code></td><td>Sep 10, 2026, 12:52:03 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>ledger-service-prod-73</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Felix Brandt <code>712020:demo-felix-brandt</code></td><td>Sep 10, 2026, 10:31:41 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#314">
+  <header>
+    <h2>7. <span class="badge incomplete">Incomplete</span> <span class="grade">Grade A</span> #314 Add idempotency key to refund endpoint</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#314</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#314 Add idempotency key to refund endpoint</dd>
+      <dt>Author</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+      <dt>Work items</dt><dd>NWP-402</dd>
+      <dt>Deployment</dt><dd>Production at Jul 2, 2026, 13:28 UTC (<code>payments-api-prod-182</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jun 29, 2026, 11:57:59 UTC</time> <strong>Work item NWP-402 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jun 29, 2026, 12:31:32 UTC</time> <strong>Work item NWP-402 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 1, 2026, 09:27:58 UTC</time> <strong>Commit 78c799eff1f67544ae4bbd64c87380ef2dceca2f by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Add idempotency key to refund endpoint</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 1, 2026, 09:49:19 UTC</time> <strong>Pull request opened by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-402-add-idempotency-key-to-refund: Add idempotency key to refund endpoint</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 1, 2026, 09:49:19 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 2, 2026, 11:18:50 UTC</time> <strong>Approved by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 2, 2026, 12:47:49 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 44f8c00a41dd0347a3da975e4168c5638aaf64b0</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 2, 2026, 13:28:21 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-182, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-402 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#314</code></td><td>Jul 2, 2026, 12:47:49 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-402</code></td><td>Jun 29, 2026, 11:57:59 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Tomas Lindqvist approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 2, 2026, 11:18:50 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 1, 2026, 09:49:19 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 2, 2026, 11:18:50 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#314</code></td><td>Jul 2, 2026, 12:47:49 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge incomplete">Unknown</span> R4 Deployed what was approved <code>RANGE_UNANCHORED</code></h4>
+  <p>ChangeProof does not know the previous successful deployment to Production, so it cannot tell which commits payments-api-prod-182 shipped or confirm they include the approved code.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>44f8c00a41dd0347a3da975e4168c5638aaf64b0</code></td><td>Jul 2, 2026, 12:47:49 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-182</code></td><td>Jul 2, 2026, 13:28:21 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-182</code></td><td>Jul 2, 2026, 13:28:21 UTC</td><td>Demo data</td></tr><tr><td>Previous successful deployment to this environment unknown</td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 2, 2026, 11:18:50 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#317">
+  <header>
+    <h2>8. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #317 Validate IBAN country codes on payout creation</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#317</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#317 Validate IBAN country codes on payout creation</dd>
+      <dt>Author</dt><dd>Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</dd>
+      <dt>Work items</dt><dd>NWP-412</dd>
+      <dt>Deployment</dt><dd>Production at Jul 8, 2026, 14:16 UTC (<code>payments-api-prod-183</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 3, 2026, 12:34:29 UTC</time> <strong>Work item NWP-412 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 3, 2026, 13:14:42 UTC</time> <strong>Work item NWP-412 assigned to Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 7, 2026, 08:49:23 UTC</time> <strong>Commit bd724f8d7f456ca0f0fec172112f5880fdda598f by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">Validate IBAN country codes on payout creation</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 09:24:07 UTC</time> <strong>Pull request opened by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-412-validate-iban-country-codes-on: Validate IBAN country codes on payout creation</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 09:11:12 UTC</time> <strong>Commit bc1d3c7107ac7978361581c7e449bfb32f92f752 by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 09:11:12 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 11:35:19 UTC</time> <strong>Approved by Priya Raman (human, 712020:demo-priya-raman)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 13:17:28 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 13377a456b4e249b3a1491a7175434a538df6b9d</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 14:16:25 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-183, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-412 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#317</code></td><td>Jul 8, 2026, 13:17:28 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-412</code></td><td>Jul 3, 2026, 12:34:29 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Priya Raman approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Jul 8, 2026, 11:35:19 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 8, 2026, 09:11:12 UTC</td><td>Demo data</td></tr><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Jul 8, 2026, 11:35:19 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#317</code></td><td>Jul 8, 2026, 13:17:28 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 13377a456b4e249b3a1491a7175434a538df6b9d.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>13377a456b4e249b3a1491a7175434a538df6b9d</code></td><td>Jul 8, 2026, 13:17:28 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-183</code></td><td>Jul 8, 2026, 14:16:25 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-183</code></td><td>Jul 8, 2026, 14:16:25 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-182</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Jul 8, 2026, 11:35:19 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#320">
+  <header>
+    <h2>9. <span class="badge gap">Gap</span> <span class="grade">Grade A</span> #320 Retry webhook delivery with exponential backoff</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#320</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#320 Retry webhook delivery with exponential backoff</dd>
+      <dt>Author</dt><dd>Work item agent (agent, 712020:demo-work-item-agent)</dd>
+      <dt>Work items</dt><dd>NWP-421</dd>
+      <dt>Deployment</dt><dd>Production at Jul 15, 2026, 12:27 UTC (<code>payments-api-prod-184</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: AUTHOR_IS_AGENT, ASSIGNED_TO_AGENT; agent: 712020:demo-work-item-agent; prompter: Priya Raman (human, 712020:demo-priya-raman), the person who assigned the work item to the agent</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 10, 2026, 12:42:06 UTC</time> <strong>Work item NWP-421 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 10, 2026, 13:16:18 UTC</time> <strong>Work item NWP-421 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 13, 2026, 09:08:17 UTC</time> <strong>Work item NWP-421 assigned to Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 13, 2026, 10:05:20 UTC</time> <strong>Commit 4077677146e69df06e6fa6adfe44181530fe2e0b by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Retry webhook delivery with exponential backoff</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 13, 2026, 10:24:42 UTC</time> <strong>Pull request opened by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">northwind/payments-api, branch agent/NWP-421-retry-webhook-delivery-with-exponential: Retry webhook delivery with exponential backoff</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 13, 2026, 10:24:42 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 14, 2026, 11:10:07 UTC</time> <strong>Approved by Priya Raman (human, 712020:demo-priya-raman)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 14, 2026, 13:02:05 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 25322a3ec24feab3c328ae85d33bbf079e163737</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 15, 2026, 12:27:55 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-184, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-421 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#320</code></td><td>Jul 14, 2026, 13:02:05 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-421</code></td><td>Jul 10, 2026, 12:42:06 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge gap">Fail</span> R2 Independent review <code>PROMPTER_ONLY_APPROVER</code></h4>
+  <p>Priya Raman approved this agent-authored change but is the person who prompted the agent.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (prompter): Priya Raman <code>712020:demo-priya-raman</code></td><td>Jul 14, 2026, 11:10:07 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R3 Approved before merge <code>R2_FAILED</code></h4>
+  <p>No independent review exists, so there is no approval to place in time.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 25322a3ec24feab3c328ae85d33bbf079e163737.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>25322a3ec24feab3c328ae85d33bbf079e163737</code></td><td>Jul 14, 2026, 13:02:05 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-184</code></td><td>Jul 15, 2026, 12:27:55 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-184</code></td><td>Jul 15, 2026, 12:27:55 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-183</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge gap">Fail</span> R5 Tier policy <code>HIGH_REQUIRES_HUMAN</code></h4>
+  <p>High-tier changes require an independent human reviewer and this change has none.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (prompter): Priya Raman <code>712020:demo-priya-raman</code></td><td>Jul 14, 2026, 11:10:07 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  <p class="remediation">No remediation work item.</p>
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#324">
+  <header>
+    <h2>10. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #324 Migrate payouts to the new fee schedule</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#324</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#324 Migrate payouts to the new fee schedule</dd>
+      <dt>Author</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+      <dt>Work items</dt><dd>NWP-430</dd>
+      <dt>Deployment</dt><dd>Production at Jul 21, 2026, 14:20 UTC (<code>payments-api-prod-185</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 15, 2026, 11:03:05 UTC</time> <strong>Work item NWP-430 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 15, 2026, 11:23:18 UTC</time> <strong>Work item NWP-430 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 20, 2026, 09:27:11 UTC</time> <strong>Commit d1f6c313e64d85eff0d39e034c5e895d18824fe0 by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Migrate payouts to the new fee schedule</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 20, 2026, 10:04:24 UTC</time> <strong>Pull request opened by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-430-migrate-payouts-to-the-new: Migrate payouts to the new fee schedule</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 09:16:52 UTC</time> <strong>Commit 7e3235cd1bed7dedd54774de32b8857c76171eb3 by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 09:16:52 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 12:03:33 UTC</time> <strong>Approved by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 12:35:43 UTC</time> <strong>Approved by Amara Okonkwo (human, 712020:demo-amara-okonkwo)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 13:28:39 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 7d07f4b804ec980452da77e8ce8228c099aaea59</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 21, 2026, 14:20:53 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-185, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-430 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#324</code></td><td>Jul 21, 2026, 13:28:39 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-430</code></td><td>Jul 15, 2026, 11:03:05 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Amara Okonkwo, Tomas Lindqvist approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 21, 2026, 12:35:43 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 21, 2026, 12:03:33 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 21, 2026, 09:16:52 UTC</td><td>Demo data</td></tr><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 21, 2026, 12:35:43 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 21, 2026, 12:03:33 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#324</code></td><td>Jul 21, 2026, 13:28:39 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 7d07f4b804ec980452da77e8ce8228c099aaea59.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>7d07f4b804ec980452da77e8ce8228c099aaea59</code></td><td>Jul 21, 2026, 13:28:39 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-185</code></td><td>Jul 21, 2026, 14:20:53 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-185</code></td><td>Jul 21, 2026, 14:20:53 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-184</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Amara Okonkwo <code>712020:demo-amara-okonkwo</code></td><td>Jul 21, 2026, 12:35:43 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Jul 21, 2026, 12:03:33 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#337">
+  <header>
+    <h2>11. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #337 Rotate webhook signing keys</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#337</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#337 Rotate webhook signing keys</dd>
+      <dt>Author</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+      <dt>Work items</dt><dd>NWP-469</dd>
+      <dt>Deployment</dt><dd>Production at Aug 21, 2026, 13:29 UTC (<code>payments-api-prod-192</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 18, 2026, 08:35:51 UTC</time> <strong>Work item NWP-469 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 18, 2026, 09:06:26 UTC</time> <strong>Work item NWP-469 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 20, 2026, 09:15:36 UTC</time> <strong>Commit f57da836baeba33745f7685f7e3b8a09919d092c by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Rotate webhook signing keys</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 09:55:10 UTC</time> <strong>Pull request opened by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-469-rotate-webhook-signing-keys: Rotate webhook signing keys</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 09:55:10 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 21, 2026, 12:09:11 UTC</time> <strong>Approved by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 21, 2026, 12:51:07 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 9cbe4ebbd1599df89e49bc1085207d210f33faad</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 21, 2026, 13:29:57 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-192, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-469 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#337</code></td><td>Aug 21, 2026, 12:51:07 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-469</code></td><td>Aug 18, 2026, 08:35:51 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Tomas Lindqvist approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Aug 21, 2026, 12:09:11 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 20, 2026, 09:55:10 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Aug 21, 2026, 12:09:11 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#337</code></td><td>Aug 21, 2026, 12:51:07 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 9cbe4ebbd1599df89e49bc1085207d210f33faad.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>9cbe4ebbd1599df89e49bc1085207d210f33faad</code></td><td>Aug 21, 2026, 12:51:07 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-192</code></td><td>Aug 21, 2026, 13:29:57 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-192</code></td><td>Aug 21, 2026, 13:29:57 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-191</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Aug 21, 2026, 12:09:11 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#339">
+  <header>
+    <h2>12. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #339 Add Apple Pay merchant domain verification</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#339</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#339 Add Apple Pay merchant domain verification</dd>
+      <dt>Author</dt><dd>Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</dd>
+      <dt>Work items</dt><dd>NWP-480</dd>
+      <dt>Deployment</dt><dd>Production at Sep 2, 2026, 12:18 UTC (<code>payments-api-prod-195</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 31, 2026, 09:19:18 UTC</time> <strong>Work item NWP-480 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 31, 2026, 09:36:23 UTC</time> <strong>Work item NWP-480 assigned to Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 1, 2026, 09:45:31 UTC</time> <strong>Commit 48bc19a13af0bf3806b69e0ef820af09f74d8058 by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">Add Apple Pay merchant domain verification</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 1, 2026, 10:02:21 UTC</time> <strong>Pull request opened by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-480-add-apple-pay-merchant-domain: Add Apple Pay merchant domain verification</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 1, 2026, 10:02:21 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 2, 2026, 10:34:28 UTC</time> <strong>Approved by Priya Raman (human, 712020:demo-priya-raman)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 2, 2026, 11:23:22 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 3bf6776a776e41a3ff8d6a934db1c8c8dafb57cb</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 2, 2026, 12:18:01 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-195, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-480 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#339</code></td><td>Sep 2, 2026, 11:23:22 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-480</code></td><td>Aug 31, 2026, 09:19:18 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Priya Raman approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Sep 2, 2026, 10:34:28 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 1, 2026, 10:02:21 UTC</td><td>Demo data</td></tr><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Sep 2, 2026, 10:34:28 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#339</code></td><td>Sep 2, 2026, 11:23:22 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 3bf6776a776e41a3ff8d6a934db1c8c8dafb57cb.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>3bf6776a776e41a3ff8d6a934db1c8c8dafb57cb</code></td><td>Sep 2, 2026, 11:23:22 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-195</code></td><td>Sep 2, 2026, 12:18:01 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-195</code></td><td>Sep 2, 2026, 12:18:01 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-194</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Priya Raman <code>712020:demo-priya-raman</code></td><td>Sep 2, 2026, 10:34:28 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#340">
+  <header>
+    <h2>13. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #340 Enforce TLS 1.3 on the partner API</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#340</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#340 Enforce TLS 1.3 on the partner API</dd>
+      <dt>Author</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+      <dt>Work items</dt><dd>NWP-487</dd>
+      <dt>Deployment</dt><dd>Production at Sep 9, 2026, 12:09 UTC (<code>payments-api-prod-196</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 4, 2026, 08:34:57 UTC</time> <strong>Work item NWP-487 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 4, 2026, 09:10:25 UTC</time> <strong>Work item NWP-487 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 8, 2026, 09:06:09 UTC</time> <strong>Commit e575a7bcf26ef1e5825584a32761b25d2bd93c5e by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Enforce TLS 1.3 on the partner API</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 8, 2026, 09:43:14 UTC</time> <strong>Pull request opened by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-487-enforce-tls-1-3-on: Enforce TLS 1.3 on the partner API</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 8, 2026, 09:43:14 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 9, 2026, 10:27:52 UTC</time> <strong>Approved by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 9, 2026, 11:22:15 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 2a331f4c9c3be686cc1f1dcfa14a159a914fb2cc</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 9, 2026, 12:09:35 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-196, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-487 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#340</code></td><td>Sep 9, 2026, 11:22:15 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-487</code></td><td>Sep 4, 2026, 08:34:57 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Tomas Lindqvist approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 9, 2026, 10:27:52 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 8, 2026, 09:43:14 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 9, 2026, 10:27:52 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#340</code></td><td>Sep 9, 2026, 11:22:15 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 2a331f4c9c3be686cc1f1dcfa14a159a914fb2cc.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>2a331f4c9c3be686cc1f1dcfa14a159a914fb2cc</code></td><td>Sep 9, 2026, 11:22:15 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-196</code></td><td>Sep 9, 2026, 12:09:35 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-196</code></td><td>Sep 9, 2026, 12:09:35 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-195</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 9, 2026, 10:27:52 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/payments-api#342">
+  <header>
+    <h2>14. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #342 Add buy-now-pay-later provider adapter</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/payments-api#342</code></dd>
+      <dt>Repository</dt><dd>northwind/payments-api</dd>
+      <dt>Pull request</dt><dd>#342 Add buy-now-pay-later provider adapter</dd>
+      <dt>Author</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+      <dt>Work items</dt><dd>NWP-506</dd>
+      <dt>Deployment</dt><dd>Production at Sep 29, 2026, 15:04 UTC (<code>payments-api-prod-197</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>High (default)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 24, 2026, 09:01:51 UTC</time> <strong>Work item NWP-506 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 24, 2026, 09:20:31 UTC</time> <strong>Work item NWP-506 assigned to Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">by Priya Raman (human, 712020:demo-priya-raman)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 28, 2026, 10:38:47 UTC</time> <strong>Commit 13ca141d59e8e373e3557c786533257ed747d3b7 by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Add buy-now-pay-later provider adapter</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 28, 2026, 11:19:35 UTC</time> <strong>Pull request opened by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">northwind/payments-api, branch feature/NWP-506-add-buy-now-pay-later: Add buy-now-pay-later provider adapter</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 09:34:06 UTC</time> <strong>Commit 274a1731bf20105a40e764063b76ec48ff6934ea by Priya Raman (human, 712020:demo-priya-raman)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 09:34:06 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 12:33:22 UTC</time> <strong>Approved by Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 14:05:20 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 4b94a1e28d5b0d125d8c7ab58e0dbc0720b2c843</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 15:04:03 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-197, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 3 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-506 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/payments-api#342</code></td><td>Sep 29, 2026, 14:05:20 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-506</code></td><td>Sep 24, 2026, 09:01:51 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Tomas Lindqvist approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 29, 2026, 12:33:22 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 29, 2026, 09:34:06 UTC</td><td>Demo data</td></tr><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 29, 2026, 12:33:22 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/payments-api#342</code></td><td>Sep 29, 2026, 14:05:20 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 4b94a1e28d5b0d125d8c7ab58e0dbc0720b2c843.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>4b94a1e28d5b0d125d8c7ab58e0dbc0720b2c843</code></td><td>Sep 29, 2026, 14:05:20 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>payments-api-prod-197</code></td><td>Sep 29, 2026, 15:04:03 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>payments-api-prod-197</code></td><td>Sep 29, 2026, 15:04:03 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>payments-api-prod-196</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>HIGH_HUMAN_REVIEWED</code></h4>
+  <p>This high-tier change was reviewed by an independent human, as the policy requires.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Tomas Lindqvist <code>712020:demo-tomas-lindqvist</code></td><td>Sep 29, 2026, 12:33:22 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#530">
+  <header>
+    <h2>15. <span class="badge incomplete">Incomplete</span> <span class="grade">Grade A</span> #530 Update checkout button copy and spacing</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#530</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#530 Update checkout button copy and spacing</dd>
+      <dt>Author</dt><dd>Hana Sato (human, 712020:demo-hana-sato)</dd>
+      <dt>Work items</dt><dd>NWP-410</dd>
+      <dt>Deployment</dt><dd>Production at Jul 7, 2026, 13:30 UTC (<code>web-app-prod-204</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Web app styling&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 6, 2026, 08:58:10 UTC</time> <strong>Work item NWP-410 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 6, 2026, 09:12:29 UTC</time> <strong>Work item NWP-410 assigned to Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 7, 2026, 08:56:16 UTC</time> <strong>Commit 830340f89406f67636ff12036f9d6544f309fb9b by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Update checkout button copy and spacing</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 09:41:57 UTC</time> <strong>Pull request opened by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">northwind/web-app, branch feature/NWP-410-update-checkout-button-copy-and: Update checkout button copy and spacing</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 10:10:23 UTC</time> <strong>Commit 0a49db1b5e3a462e5eb455bbcf2ada82b8ba1d25 by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 11:02:14 UTC</time> <strong>Commit 081a46369b16c15f883b741391bac3f86d3862fb by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 11:02:14 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 12:14:52 UTC</time> <strong>Approved by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 13:13:15 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 2742837e164f802adc9e3fefe693623ae80ecb7b</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 7, 2026, 13:30:10 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-204, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-410 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#530</code></td><td>Jul 7, 2026, 13:13:15 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-410</code></td><td>Jul 6, 2026, 08:58:10 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Diego Alvarez approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 7, 2026, 12:14:52 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 7, 2026, 11:02:14 UTC</td><td>Demo data</td></tr><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 7, 2026, 12:14:52 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#530</code></td><td>Jul 7, 2026, 13:13:15 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge incomplete">Unknown</span> R4 Deployed what was approved <code>RANGE_UNANCHORED</code></h4>
+  <p>ChangeProof does not know the previous successful deployment to Production, so it cannot tell which commits web-app-prod-204 shipped or confirm they include the approved code.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>2742837e164f802adc9e3fefe693623ae80ecb7b</code></td><td>Jul 7, 2026, 13:13:15 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-204</code></td><td>Jul 7, 2026, 13:30:10 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-204</code></td><td>Jul 7, 2026, 13:30:10 UTC</td><td>Demo data</td></tr><tr><td>Previous successful deployment to this environment unknown</td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 7, 2026, 12:14:52 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#531">
+  <header>
+    <h2>16. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #531 Refresh merchant onboarding docs</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#531</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#531 Refresh merchant onboarding docs</dd>
+      <dt>Author</dt><dd>Diego Alvarez (human, 712020:demo-diego-alvarez)</dd>
+      <dt>Work items</dt><dd>NWP-415</dd>
+      <dt>Deployment</dt><dd>Production at Jul 9, 2026, 13:11 UTC (<code>web-app-prod-205</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Documentation&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: COMMIT_TRAILER; agent: trailer:Coding Agent; prompter: Diego Alvarez (human, 712020:demo-diego-alvarez), the pull request author</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 7, 2026, 11:10:38 UTC</time> <strong>Work item NWP-415 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 7, 2026, 11:38:00 UTC</time> <strong>Work item NWP-415 assigned to Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">by Diego Alvarez (human, 712020:demo-diego-alvarez)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 8, 2026, 09:51:22 UTC</time> <strong>Commit 1d04988f13ecec6c4938ec6a8773733f4b219a30 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Refresh merchant onboarding docs</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 10:37:12 UTC</time> <strong>Pull request opened by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">northwind/web-app, branch feature/NWP-415-refresh-merchant-onboarding-docs: Refresh merchant onboarding docs</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 8, 2026, 10:37:12 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 9, 2026, 11:40:37 UTC</time> <strong>Approved by Hana Sato (human, 712020:demo-hana-sato)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 9, 2026, 12:53:03 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit b7be0c5587a8ba2456bf7a713808b1fdef1b33ba</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 9, 2026, 13:11:25 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-205, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-415 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#531</code></td><td>Jul 9, 2026, 12:53:03 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-415</code></td><td>Jul 7, 2026, 11:10:38 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Hana Sato approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Jul 9, 2026, 11:40:37 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 8, 2026, 10:37:12 UTC</td><td>Demo data</td></tr><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Jul 9, 2026, 11:40:37 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#531</code></td><td>Jul 9, 2026, 12:53:03 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit b7be0c5587a8ba2456bf7a713808b1fdef1b33ba.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>b7be0c5587a8ba2456bf7a713808b1fdef1b33ba</code></td><td>Jul 9, 2026, 12:53:03 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-205</code></td><td>Jul 9, 2026, 13:11:25 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-205</code></td><td>Jul 9, 2026, 13:11:25 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-204</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Jul 9, 2026, 11:40:37 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Jul 6, 2026</dd>
+    <dt>Reviewer</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>4b73bf4460b990a10ff30227f5cd3b5dfe7dca0e186bcbed3f30b83628671508</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#534">
+  <header>
+    <h2>17. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #534 Localize pricing page for de-DE</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#534</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#534 Localize pricing page for de-DE</dd>
+      <dt>Author</dt><dd>Work item agent (agent, 712020:demo-work-item-agent)</dd>
+      <dt>Work items</dt><dd>NWP-440</dd>
+      <dt>Deployment</dt><dd>Production at Jul 28, 2026, 15:00 UTC (<code>web-app-prod-206</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Low-risk label&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: AUTHOR_IS_AGENT, ASSIGNED_TO_AGENT; agent: 712020:demo-work-item-agent; prompter: Hana Sato (human, 712020:demo-hana-sato), the person who assigned the work item to the agent</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 24, 2026, 08:33:01 UTC</time> <strong>Work item NWP-440 created</strong> <span class="muted">labels: low-risk</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 24, 2026, 08:47:07 UTC</time> <strong>Work item NWP-440 assigned to Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 27, 2026, 09:24:21 UTC</time> <strong>Work item NWP-440 assigned to Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 27, 2026, 09:54:47 UTC</time> <strong>Commit 5fc23340fb4ddba4263c0b371d954b43c9505f37 by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Localize pricing page for de-DE</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 27, 2026, 10:19:41 UTC</time> <strong>Pull request opened by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">northwind/web-app, branch agent/NWP-440-localize-pricing-page-for-de: Localize pricing page for de-DE</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 27, 2026, 10:56:28 UTC</time> <strong>Commit 711f9b245a77557f4cce7b4d848d77788d5f5e03 by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 28, 2026, 09:46:05 UTC</time> <strong>Commit 97b409edfb278768dc2e786e1e4c1cb9a35a36bc by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 28, 2026, 09:46:05 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 28, 2026, 12:01:48 UTC</time> <strong>Approved by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <em class="src">Demo data</em></li>
+    <li><time>Jul 28, 2026, 14:00:26 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 2c8ec9808906b892731fe613dabcd47fa18846dd</span> <em class="src">Demo data</em></li>
+    <li><time>Jul 28, 2026, 15:00:48 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-206, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-440 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#534</code></td><td>Jul 28, 2026, 14:00:26 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-440</code></td><td>Jul 24, 2026, 08:33:01 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Diego Alvarez approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 28, 2026, 12:01:48 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Jul 28, 2026, 09:46:05 UTC</td><td>Demo data</td></tr><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 28, 2026, 12:01:48 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#534</code></td><td>Jul 28, 2026, 14:00:26 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 2c8ec9808906b892731fe613dabcd47fa18846dd.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>2c8ec9808906b892731fe613dabcd47fa18846dd</code></td><td>Jul 28, 2026, 14:00:26 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-206</code></td><td>Jul 28, 2026, 15:00:48 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-206</code></td><td>Jul 28, 2026, 15:00:48 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-205</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Jul 28, 2026, 12:01:48 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Jul 27, 2026</dd>
+    <dt>Reviewer</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>7c95dd58bc3621c8c22580cb2131e302b568830ae42fb82b15211f0bd9ef53a7</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#535">
+  <header>
+    <h2>18. <span class="badge control">Controlled</span> <span class="grade">Grade A</span> #535 Tidy CSS custom properties in the theme</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#535</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#535 Tidy CSS custom properties in the theme</dd>
+      <dt>Author</dt><dd>Diego Alvarez (human, 712020:demo-diego-alvarez)</dd>
+      <dt>Work items</dt><dd>NWP-449</dd>
+      <dt>Deployment</dt><dd>Production at Aug 5, 2026, 13:15 UTC (<code>web-app-prod-207</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Web app styling&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Jul 30, 2026, 12:51:10 UTC</time> <strong>Work item NWP-449 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Jul 30, 2026, 13:13:06 UTC</time> <strong>Work item NWP-449 assigned to Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">by Diego Alvarez (human, 712020:demo-diego-alvarez)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 4, 2026, 09:54:30 UTC</time> <strong>Commit 40cd81b72ccd0d3b792ee8826cde77196d303292 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Tidy CSS custom properties in the theme</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 4, 2026, 10:22:06 UTC</time> <strong>Pull request opened by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">northwind/web-app, branch feature/NWP-449-tidy-css-custom-properties-in: Tidy CSS custom properties in the theme</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 4, 2026, 11:11:15 UTC</time> <strong>Commit 02091334b8f26d895db8fbba9db795e75afcd61c by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 5, 2026, 09:34:49 UTC</time> <strong>Commit 348e88e147bb1f37ecde96ce98beb5fd7523460d by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 5, 2026, 09:34:49 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 5, 2026, 11:10:03 UTC</time> <strong>Approved by Northwind AI Reviewer (bot, 712020:demo-ai-reviewer)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 5, 2026, 12:49:31 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit b87b69ad03edd44eabd4423e9cd6870c47af03e8</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 5, 2026, 13:15:47 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-207, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-449 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#535</code></td><td>Aug 5, 2026, 12:49:31 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-449</code></td><td>Jul 30, 2026, 12:51:10 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R2 Independent review <code>AI_APPROVED_LOW_TIER</code></h4>
+  <p>Only the AI reviewer Northwind AI Reviewer approved this low-tier change, which the weekly human review covers.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Aug 5, 2026, 11:10:03 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 5, 2026, 09:34:49 UTC</td><td>Demo data</td></tr><tr><td>Approval: Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Aug 5, 2026, 11:10:03 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#535</code></td><td>Aug 5, 2026, 12:49:31 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit b87b69ad03edd44eabd4423e9cd6870c47af03e8.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>b87b69ad03edd44eabd4423e9cd6870c47af03e8</code></td><td>Aug 5, 2026, 12:49:31 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-207</code></td><td>Aug 5, 2026, 13:15:47 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-207</code></td><td>Aug 5, 2026, 13:15:47 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-206</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R5 Tier policy <code>LOW_AI_APPROVED_SAMPLED</code></h4>
+  <p>This low-tier change was approved by an AI reviewer and is eligible for the weekly human review sample.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Aug 5, 2026, 11:10:03 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Aug 3, 2026</dd>
+    <dt>Reviewer</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>49018253f3044b0c3b5fd7fcef779022eac10595f0c1445a52540cb0e8f41b16</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#536">
+  <header>
+    <h2>19. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #536 Fix flaky checkout end-to-end test</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#536</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#536 Fix flaky checkout end-to-end test</dd>
+      <dt>Author</dt><dd>Diego Alvarez (human, 712020:demo-diego-alvarez)</dd>
+      <dt>Work items</dt><dd>NWP-467</dd>
+      <dt>Deployment</dt><dd>Production at Aug 20, 2026, 13:17 UTC (<code>web-app-prod-208</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Low-risk label&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: COMMIT_TRAILER; agent: trailer:Coding Agent; prompter: Diego Alvarez (human, 712020:demo-diego-alvarez), the pull request author</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 17, 2026, 11:08:37 UTC</time> <strong>Work item NWP-467 created</strong> <span class="muted">labels: low-risk</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 17, 2026, 11:37:27 UTC</time> <strong>Work item NWP-467 assigned to Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">by Diego Alvarez (human, 712020:demo-diego-alvarez)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Aug 19, 2026, 09:53:50 UTC</time> <strong>Commit 31526872731a3e9db4639e674c63b309c223665a by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Fix flaky checkout end-to-end test</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 10:09:29 UTC</time> <strong>Pull request opened by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">northwind/web-app, branch feature/NWP-467-fix-flaky-checkout-end-to: Fix flaky checkout end-to-end test</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 19, 2026, 11:31:09 UTC</time> <strong>Commit c29ade85cd2599e7e8c797ee36b3f664e43b3281 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 09:40:54 UTC</time> <strong>Commit daea141d9d69126cb5724f5d09533fd89933b191 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 09:40:54 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 10:27:13 UTC</time> <strong>Approved by Hana Sato (human, 712020:demo-hana-sato)</strong> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 12:25:37 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 00189774848956d5c35da7e860fc8f2d3ea73243</span> <em class="src">Demo data</em></li>
+    <li><time>Aug 20, 2026, 13:17:51 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-208, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-467 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#536</code></td><td>Aug 20, 2026, 12:25:37 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-467</code></td><td>Aug 17, 2026, 11:08:37 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Hana Sato approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Aug 20, 2026, 10:27:13 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Aug 20, 2026, 09:40:54 UTC</td><td>Demo data</td></tr><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Aug 20, 2026, 10:27:13 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#536</code></td><td>Aug 20, 2026, 12:25:37 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 00189774848956d5c35da7e860fc8f2d3ea73243.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>00189774848956d5c35da7e860fc8f2d3ea73243</code></td><td>Aug 20, 2026, 12:25:37 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-208</code></td><td>Aug 20, 2026, 13:17:51 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-208</code></td><td>Aug 20, 2026, 13:17:51 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-207</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Aug 20, 2026, 10:27:13 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Aug 17, 2026</dd>
+    <dt>Reviewer</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>3004e9925ee8365858bf846ee5bbb7253534e8d75bea4fb653dfed2d3ff1e5f0</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#541">
+  <header>
+    <h2>20. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #541 Update footer links and legal copy</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#541</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#541 Update footer links and legal copy</dd>
+      <dt>Author</dt><dd>Work item agent (agent, 712020:demo-work-item-agent)</dd>
+      <dt>Work items</dt><dd>NWP-492</dd>
+      <dt>Deployment</dt><dd>Production at Sep 22, 2026, 14:09 UTC (<code>web-app-prod-210</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Low-risk label&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: AUTHOR_IS_AGENT, ASSIGNED_TO_AGENT; agent: 712020:demo-work-item-agent; prompter: Hana Sato (human, 712020:demo-hana-sato), the person who assigned the work item to the agent</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 17, 2026, 09:25:20 UTC</time> <strong>Work item NWP-492 created</strong> <span class="muted">labels: low-risk</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 17, 2026, 09:48:14 UTC</time> <strong>Work item NWP-492 assigned to Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 21, 2026, 09:38:37 UTC</time> <strong>Work item NWP-492 assigned to Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 21, 2026, 09:59:41 UTC</time> <strong>Commit 290d5b123a92c2f4402496da07e4d7167a12cc96 by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Update footer links and legal copy</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 21, 2026, 10:17:12 UTC</time> <strong>Pull request opened by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">northwind/web-app, branch agent/NWP-492-update-footer-links-and-legal: Update footer links and legal copy</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 21, 2026, 11:41:54 UTC</time> <strong>Commit 4ef03685e608bd605d42cf3170acfb390d38a37e by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 09:38:57 UTC</time> <strong>Commit 1cae965e72174d6a9cff7477b1b007c0c2ab8c2b by Work item agent (agent, 712020:demo-work-item-agent)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 09:38:57 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 11:36:15 UTC</time> <strong>Approved by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 13:23:04 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 3daf4a0c3b55916fdc1e17ba9249de225687c408</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 14:09:31 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-210, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-492 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#541</code></td><td>Sep 22, 2026, 13:23:04 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-492</code></td><td>Sep 17, 2026, 09:25:20 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Diego Alvarez approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 22, 2026, 11:36:15 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 22, 2026, 09:38:57 UTC</td><td>Demo data</td></tr><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 22, 2026, 11:36:15 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#541</code></td><td>Sep 22, 2026, 13:23:04 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 3daf4a0c3b55916fdc1e17ba9249de225687c408.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>3daf4a0c3b55916fdc1e17ba9249de225687c408</code></td><td>Sep 22, 2026, 13:23:04 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-210</code></td><td>Sep 22, 2026, 14:09:31 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-210</code></td><td>Sep 22, 2026, 14:09:31 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-209</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 22, 2026, 11:36:15 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Sep 21, 2026</dd>
+    <dt>Reviewer</dt><dd>Priya Raman (human, 712020:demo-priya-raman)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>b843cfb2e39b8b89ff390b3ada14fc91b6bad9be5bb34086b7b01adf596181e4</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#543">
+  <header>
+    <h2>21. <span class="badge control">Controlled</span> <span class="grade">Grade A</span> #543 Style guide: spacing tokens</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#543</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#543 Style guide: spacing tokens</dd>
+      <dt>Author</dt><dd>Diego Alvarez (human, 712020:demo-diego-alvarez)</dd>
+      <dt>Work items</dt><dd>NWP-494</dd>
+      <dt>Deployment</dt><dd>Production at Sep 24, 2026, 12:42 UTC (<code>web-app-prod-211</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Web app styling&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 17, 2026, 12:09:35 UTC</time> <strong>Work item NWP-494 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 17, 2026, 12:18:03 UTC</time> <strong>Work item NWP-494 assigned to Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">by Diego Alvarez (human, 712020:demo-diego-alvarez)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 22, 2026, 09:38:04 UTC</time> <strong>Commit 54441b7513bf2731fccda89b17428c9f79672026 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Style guide: spacing tokens</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 22, 2026, 10:03:12 UTC</time> <strong>Pull request opened by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">northwind/web-app, branch feature/NWP-494-style-guide-spacing-tokens: Style guide: spacing tokens</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 09:53:54 UTC</time> <strong>Commit e415ba5f65f8f1fed16a699622639c106d572626 by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 09:53:54 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 12:12:27 UTC</time> <strong>Approved by Northwind AI Reviewer (bot, 712020:demo-ai-reviewer)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 13:56:57 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit beb11c3fe321c3fd47684ec271823fd37e3f30a2</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 24, 2026, 12:42:58 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-211, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 5 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-494 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#543</code></td><td>Sep 23, 2026, 13:56:57 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-494</code></td><td>Sep 17, 2026, 12:09:35 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R2 Independent review <code>AI_APPROVED_LOW_TIER</code></h4>
+  <p>Only the AI reviewer Northwind AI Reviewer approved this low-tier change, which the weekly human review covers.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 23, 2026, 12:12:27 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 23, 2026, 09:53:54 UTC</td><td>Demo data</td></tr><tr><td>Approval: Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 23, 2026, 12:12:27 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#543</code></td><td>Sep 23, 2026, 13:56:57 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit beb11c3fe321c3fd47684ec271823fd37e3f30a2.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>beb11c3fe321c3fd47684ec271823fd37e3f30a2</code></td><td>Sep 23, 2026, 13:56:57 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-211</code></td><td>Sep 24, 2026, 12:42:58 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-211</code></td><td>Sep 24, 2026, 12:42:58 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-210</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R5 Tier policy <code>LOW_AI_APPROVED_SAMPLED</code></h4>
+  <p>This low-tier change was approved by an AI reviewer and is eligible for the weekly human review sample.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 23, 2026, 12:12:27 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Sep 21, 2026</dd>
+    <dt>Reviewer</dt><dd>Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>b843cfb2e39b8b89ff390b3ada14fc91b6bad9be5bb34086b7b01adf596181e4</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#545">
+  <header>
+    <h2>22. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #545 Fix typo in the refund confirmation email</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#545</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#545 Fix typo in the refund confirmation email</dd>
+      <dt>Author</dt><dd>Callum Reid (human, 712020:demo-callum-reid)</dd>
+      <dt>Work items</dt><dd>NWP-498</dd>
+      <dt>Deployment</dt><dd>Production at Sep 24, 2026, 12:42 UTC (<code>web-app-prod-211</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Low-risk label&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: COMMIT_TRAILER; agent: trailer:Coding Agent; prompter: Callum Reid (human, 712020:demo-callum-reid), the pull request author</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 22, 2026, 12:44:47 UTC</time> <strong>Work item NWP-498 created</strong> <span class="muted">labels: low-risk</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 22, 2026, 12:54:12 UTC</time> <strong>Work item NWP-498 assigned to Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">by Callum Reid (human, 712020:demo-callum-reid)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 23, 2026, 11:00:17 UTC</time> <strong>Commit f0c82ef8502c4532b4a2be871711aa4100e56ddb by Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">Fix typo in the refund confirmation email</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 11:20:00 UTC</time> <strong>Pull request opened by Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">northwind/web-app, branch feature/NWP-498-fix-typo-in-the-refund: Fix typo in the refund confirmation email</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 23, 2026, 11:20:00 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 24, 2026, 10:48:26 UTC</time> <strong>Approved by Hana Sato (human, 712020:demo-hana-sato)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 24, 2026, 12:25:33 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 075774bc46300a504c7b8faaf53e848b7171ec0e</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 24, 2026, 12:42:58 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-211, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 5 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-498 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#545</code></td><td>Sep 24, 2026, 12:25:33 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-498</code></td><td>Sep 22, 2026, 12:44:47 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Hana Sato approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Sep 24, 2026, 10:48:26 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 23, 2026, 11:20:00 UTC</td><td>Demo data</td></tr><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Sep 24, 2026, 10:48:26 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#545</code></td><td>Sep 24, 2026, 12:25:33 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 075774bc46300a504c7b8faaf53e848b7171ec0e.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>075774bc46300a504c7b8faaf53e848b7171ec0e</code></td><td>Sep 24, 2026, 12:25:33 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-211</code></td><td>Sep 24, 2026, 12:42:58 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-211</code></td><td>Sep 24, 2026, 12:42:58 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-210</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Hana Sato <code>712020:demo-hana-sato</code></td><td>Sep 24, 2026, 10:48:26 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Sep 21, 2026</dd>
+    <dt>Reviewer</dt><dd>Amara Okonkwo (human, 712020:demo-amara-okonkwo)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>b843cfb2e39b8b89ff390b3ada14fc91b6bad9be5bb34086b7b01adf596181e4</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#548">
+  <header>
+    <h2>23. <span class="badge control">Controlled</span> <span class="grade">Grade A</span> #548 Refactor theme tokens for dark mode</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#548</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#548 Refactor theme tokens for dark mode</dd>
+      <dt>Author</dt><dd>Hana Sato (human, 712020:demo-hana-sato)</dd>
+      <dt>Work items</dt><dd>NWP-504</dd>
+      <dt>Deployment</dt><dd>Production at Sep 29, 2026, 13:43 UTC (<code>web-app-prod-213</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Web app styling&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 25, 2026, 08:34:25 UTC</time> <strong>Work item NWP-504 created</strong> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 25, 2026, 08:51:09 UTC</time> <strong>Work item NWP-504 assigned to Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">by Hana Sato (human, 712020:demo-hana-sato)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 28, 2026, 10:55:49 UTC</time> <strong>Commit 1dd784746b62a5de03d15481d8d164c1163a1933 by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Refactor theme tokens for dark mode</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 28, 2026, 11:05:56 UTC</time> <strong>Pull request opened by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">northwind/web-app, branch feature/NWP-504-refactor-theme-tokens-for-dark: Refactor theme tokens for dark mode</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 28, 2026, 12:48:06 UTC</time> <strong>Commit 759d9b20ed7f2676f595ea278ffb5b9ddac265ad by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Apply review comments (1)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 10:25:19 UTC</time> <strong>Commit c3ecce9e1d9a4a6f90cfe5b1a9a19c9d62c6102d by Hana Sato (human, 712020:demo-hana-sato)</strong> <span class="muted">Apply review comments (2)</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 10:25:19 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 11:19:05 UTC</time> <strong>Approved by Northwind AI Reviewer (bot, 712020:demo-ai-reviewer)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 13:07:29 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit 03a28728d318ee267f8b8f1fe1f286095e076768</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 29, 2026, 13:43:24 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-213, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 4 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-504 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#548</code></td><td>Sep 29, 2026, 13:07:29 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-504</code></td><td>Sep 25, 2026, 08:34:25 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R2 Independent review <code>AI_APPROVED_LOW_TIER</code></h4>
+  <p>Only the AI reviewer Northwind AI Reviewer approved this low-tier change, which the weekly human review covers.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 29, 2026, 11:19:05 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 29, 2026, 10:25:19 UTC</td><td>Demo data</td></tr><tr><td>Approval: Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 29, 2026, 11:19:05 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#548</code></td><td>Sep 29, 2026, 13:07:29 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit 03a28728d318ee267f8b8f1fe1f286095e076768.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>03a28728d318ee267f8b8f1fe1f286095e076768</code></td><td>Sep 29, 2026, 13:07:29 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-213</code></td><td>Sep 29, 2026, 13:43:24 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-213</code></td><td>Sep 29, 2026, 13:43:24 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-212</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge control">Pass with control</span> R5 Tier policy <code>LOW_AI_APPROVED_SAMPLED</code></h4>
+  <p>This low-tier change was approved by an AI reviewer and is eligible for the weekly human review sample.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval (AI reviewer): Northwind AI Reviewer <code>712020:demo-ai-reviewer</code></td><td>Sep 29, 2026, 11:19:05 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Sep 28, 2026</dd>
+    <dt>Reviewer</dt><dd>Tomas Lindqvist (human, 712020:demo-tomas-lindqvist)</dd>
+    <dt>Status</dt><dd>Issue found</dd>
+    <dt>Reviewed at</dt><dd>Dec 20, 2026, 15:15:44 UTC</dd>
+    <dt>Sampling seed</dt><dd><code>2e41a5e7c17a55347284c1dda318e63cfbc1d289a5151dc375ae84262d488983</code></dd>
+    <dt>Note</dt><dd>Dark mode contrast was not checked on the settings page.</dd>
+    <dt>Follow-up work item</dt><dd>KAN-5</dd>
+  </dl>
+</section>
+</article>
+<article class="change" id="change-bitbucket:northwind/web-app#549">
+  <header>
+    <h2>24. <span class="badge ok">Complete</span> <span class="grade">Grade A</span> #549 Fix typo on the 404 page</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>PR</dd>
+      <dt>Change id</dt><dd><code>bitbucket:northwind/web-app#549</code></dd>
+      <dt>Repository</dt><dd>northwind/web-app</dd>
+      <dt>Pull request</dt><dd>#549 Fix typo on the 404 page</dd>
+      <dt>Author</dt><dd>Callum Reid (human, 712020:demo-callum-reid)</dd>
+      <dt>Work items</dt><dd>NWP-508</dd>
+      <dt>Deployment</dt><dd>Production at Sep 30, 2026, 12:17 UTC (<code>web-app-prod-214</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: Inferred from issue key; deployment: Demo data</dd>
+      <dt>Tier</dt><dd>Low (rule &quot;Low-risk label&quot;)</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>yes; signals: COMMIT_TRAILER; agent: trailer:Coding Agent; prompter: Callum Reid (human, 712020:demo-callum-reid), the pull request author</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Sep 29, 2026, 09:38:22 UTC</time> <strong>Work item NWP-508 created</strong> <span class="muted">labels: low-risk</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 29, 2026, 09:50:38 UTC</time> <strong>Work item NWP-508 assigned to Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">by Callum Reid (human, 712020:demo-callum-reid)</span> <em class="src">Inferred from issue key</em></li>
+    <li><time>Sep 30, 2026, 09:55:01 UTC</time> <strong>Commit cc0b0f97920366fab8c59d36c16a5a9706e913bf by Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">Fix typo on the 404 page</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 30, 2026, 10:06:53 UTC</time> <strong>Pull request opened by Callum Reid (human, 712020:demo-callum-reid)</strong> <span class="muted">northwind/web-app, branch feature/NWP-508-fix-typo-on-the-404: Fix typo on the 404 page</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 30, 2026, 10:06:53 UTC</time> <strong>Last push to the pull request</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 30, 2026, 10:58:16 UTC</time> <strong>Approved by Diego Alvarez (human, 712020:demo-diego-alvarez)</strong> <em class="src">Demo data</em></li>
+    <li><time>Sep 30, 2026, 11:59:25 UTC</time> <strong>Pull request merged</strong> <span class="muted">merge commit d2ebf277e6224c51e2180df9eb9092009bb9736b</span> <em class="src">Demo data</em></li>
+    <li><time>Sep 30, 2026, 12:17:37 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment web-app-prod-214, triggered by Bitbucket Pipelines (bot, 712020:demo-bitbucket-pipelines), 2 commits</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge ok">Pass</span> R1 Authorized <code>LINKED</code></h4>
+  <p>Work item NWP-508 existed before the pull request was merged.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Pull request merged <code>bitbucket:northwind/web-app#549</code></td><td>Sep 30, 2026, 11:59:25 UTC</td><td>Demo data</td></tr><tr><td>Work item created <code>NWP-508</code></td><td>Sep 29, 2026, 09:38:22 UTC</td><td>Inferred from issue key</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R2 Independent review <code>INDEPENDENT_HUMAN</code></h4>
+  <p>Diego Alvarez approved this change and did not author, commit to, or prompt it.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 30, 2026, 10:58:16 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R3 Approved before merge <code>APPROVED_FINAL_CODE</code></h4>
+  <p>An independent approval was recorded after the last push and before the merge.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Last push</td><td>Sep 30, 2026, 10:06:53 UTC</td><td>Demo data</td></tr><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 30, 2026, 10:58:16 UTC</td><td>Demo data</td></tr><tr><td>Merged <code>bitbucket:northwind/web-app#549</code></td><td>Sep 30, 2026, 11:59:25 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R4 Deployed what was approved <code>MERGE_COMMIT_DEPLOYED</code></h4>
+  <p>The production deployment includes merge commit d2ebf277e6224c51e2180df9eb9092009bb9736b.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Merge commit <code>d2ebf277e6224c51e2180df9eb9092009bb9736b</code></td><td>Sep 30, 2026, 11:59:25 UTC</td><td>Demo data</td></tr><tr><td>Production deployment to Production <code>web-app-prod-214</code></td><td>Sep 30, 2026, 12:17:37 UTC</td><td>Demo data</td></tr><tr><td>Deployment lists the merge commit <code>web-app-prod-214</code></td><td>Sep 30, 2026, 12:17:37 UTC</td><td>Demo data</td></tr><tr><td>Commit range anchored to previous successful deployment <code>web-app-prod-213</code></td><td>no timestamp</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge ok">Pass</span> R5 Tier policy <code>LOW_HUMAN_REVIEWED</code></h4>
+  <p>This low-tier change was reviewed by an independent human.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Approval: Diego Alvarez <code>712020:demo-diego-alvarez</code></td><td>Sep 30, 2026, 10:58:16 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  
+  <section class="review">
+  <h4>Weekly review record</h4>
+  <dl>
+    <dt>Window</dt><dd>week of Sep 28, 2026</dd>
+    <dt>Reviewer</dt><dd>Amara Okonkwo (human, 712020:demo-amara-okonkwo)</dd>
+    <dt>Status</dt><dd>Due</dd>
+    <dt>Reviewed at</dt><dd>no timestamp</dd>
+    <dt>Sampling seed</dt><dd><code>2e41a5e7c17a55347284c1dda318e63cfbc1d289a5151dc375ae84262d488983</code></dd>
+    
+    
+  </dl>
+</section>
+</article>
+<article class="change" id="change-direct:payments-api-prod-193">
+  <header>
+    <h2>25. <span class="badge gap">Gap</span> <span class="grade">Grade C</span> Direct deployment to Production</h2>
+    <dl class="facts">
+      <dt>Kind</dt><dd>DIRECT_DEPLOY</dd>
+      <dt>Change id</dt><dd><code>direct:payments-api-prod-193</code></dd>
+      <dt>Repository</dt><dd>unknown (no pull request)</dd>
+      <dt>Pull request</dt><dd>none</dd>
+      <dt>Author</dt><dd>none</dd>
+      <dt>Work items</dt><dd>none</dd>
+      <dt>Deployment</dt><dd>Production at Aug 25, 2026, 11:40 UTC (<code>payments-api-prod-193</code>)</dd>
+      <dt>Link provenance</dt><dd>work item: none; deployment: none</dd>
+      <dt>Tier</dt><dd>High (default (direct deployment))</dd>
+      <dt>Emergency</dt><dd>no</dd>
+      <dt>Agent-authored</dt><dd>no</dd>
+      <dt>Policy version</dt><dd>2026.07, evaluated Dec 20, 2026, 16:24 UTC</dd>
+    </dl>
+  </header>
+  <h3>Chain of custody</h3>
+  <ol class="timeline">
+    <li><time>Aug 25, 2026, 11:40:51 UTC</time> <strong>Deployed to Production (production environment, successful)</strong> <span class="muted">deployment payments-api-prod-193, triggered by Noor Haddad (human, 712020:demo-noor-haddad), 1 commit</span> <em class="src">Demo data</em></li>
+  </ol>
+  <h3>Policy results</h3>
+  <section class="rule">
+  <h4><span class="badge gap">Fail</span> R1 Authorized <code>DIRECT_DEPLOY</code></h4>
+  <p>This deployment contains commits that no pull request or work item authorizes.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Deployed commit without a pull request <code>fec59b21411a40633c6e2acef323a29a0e50ed11</code></td><td>Aug 25, 2026, 11:40:51 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge gap">Fail</span> R2 Independent review <code>DIRECT_DEPLOY</code></h4>
+  <p>No pull request exists for this deployment, so nobody could review the code.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R3 Approved before merge <code>R2_FAILED</code></h4>
+  <p>No independent review exists, so there is no approval to place in time.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+<section class="rule">
+  <h4><span class="badge gap">Fail</span> R4 Deployed what was approved <code>UNREVIEWED_COMMITS</code></h4>
+  <p>The deployment contains 1 commit that no merged pull request covers.</p>
+  <table class="evidence"><thead><tr><th>Evidence</th><th>Timestamp (UTC)</th><th>Source</th></tr></thead><tbody><tr><td>Production deployment to Production <code>payments-api-prod-193</code></td><td>Aug 25, 2026, 11:40:51 UTC</td><td>Demo data</td></tr><tr><td>Unreviewed commit <code>fec59b21411a40633c6e2acef323a29a0e50ed11</code></td><td>Aug 25, 2026, 11:40:51 UTC</td><td>Demo data</td></tr></tbody></table>
+</section>
+<section class="rule">
+  <h4><span class="badge gap">Fail</span> R5 Tier policy <code>HIGH_REQUIRES_HUMAN</code></h4>
+  <p>High-tier changes require an independent human reviewer and this change has none.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+<section class="rule">
+  <h4><span class="badge na">Not applicable</span> R6 Emergency path <code>NOT_EMERGENCY</code></h4>
+  <p>This change is not labeled as an emergency.</p>
+  <p class="muted">No evidence recorded.</p>
+</section>
+  <p class="remediation">No remediation work item.</p>
+  
+</article>
+<section class="unmatched">
+  <h2>Unmatched identifiers</h2>
+  <p>Every requested identifier was found in the population.</p>
+</section>
+<section class="appendix">
+  <h2>Appendix: population summary</h2>
+  <p>The full population is delivered as a CSV file with one row per change and direct deployment. This table repeats the key columns for completeness testing.</p>
+  <table><thead><tr><th>Change</th><th>Kind</th><th>Deployed</th><th>Tier</th><th>Status</th><th>Grade</th><th>Work item link</th><th>Deployment link</th></tr></thead><tbody><tr><td>#314 Add idempotency key to refund endpoint</td><td>PR</td><td>Jul 2, 2026, 13:28 UTC</td><td>High</td><td>Incomplete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#149 Reconcile pending settlements nightly</td><td>PR</td><td>Jul 3, 2026, 12:46 UTC</td><td>High</td><td>Incomplete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#530 Update checkout button copy and spacing</td><td>PR</td><td>Jul 7, 2026, 13:30 UTC</td><td>Low</td><td>Incomplete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#317 Validate IBAN country codes on payout creation</td><td>PR</td><td>Jul 8, 2026, 14:16 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#531 Refresh merchant onboarding docs</td><td>PR</td><td>Jul 9, 2026, 13:11 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#151 Fix rounding in multi-currency ledger entries</td><td>PR</td><td>Jul 10, 2026, 13:39 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#320 Retry webhook delivery with exponential backoff</td><td>PR</td><td>Jul 15, 2026, 12:27 UTC</td><td>High</td><td>Gap</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#322 Rate-limit card tokenization per merchant</td><td>PR</td><td>Jul 15, 2026, 12:27 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#154 Export ledger snapshot to object storage</td><td>PR</td><td>Jul 17, 2026, 12:01 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#324 Migrate payouts to the new fee schedule</td><td>PR</td><td>Jul 21, 2026, 14:20 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#326 Harden 3-D Secure fallback handling</td><td>PR</td><td>Jul 23, 2026, 12:29 UTC</td><td>High</td><td>Gap</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#157 Archive closed accounts quarterly</td><td>PR</td><td>Jul 24, 2026, 12:56 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#534 Localize pricing page for de-DE</td><td>PR</td><td>Jul 28, 2026, 15:00 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#327 Add merchant risk score to authorization response</td><td>PR</td><td>Jul 29, 2026, 12:29 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#329 [EMERGENCY] Block compromised BIN range 4921 10</td><td>PR</td><td>Jul 31, 2026, 11:49 UTC</td><td>High</td><td>Exception</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#160 Fix timezone handling in statement generation</td><td>PR</td><td>Aug 4, 2026, 14:02 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#535 Tidy CSS custom properties in the theme</td><td>PR</td><td>Aug 5, 2026, 13:15 UTC</td><td>Low</td><td>Controlled</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#331 Support partial captures on authorizations</td><td>PR</td><td>Aug 6, 2026, 13:00 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#162 Batch-insert journal entries</td><td>PR</td><td>Aug 11, 2026, 14:13 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#334 Mask PAN in audit log output</td><td>PR</td><td>Aug 12, 2026, 10:27 UTC</td><td>High</td><td>Gap</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#336 Add SEPA Instant payouts</td><td>PR</td><td>Aug 18, 2026, 13:11 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#164 Nightly ledger integrity checker</td><td>PR</td><td>Aug 19, 2026, 14:12 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#536 Fix flaky checkout end-to-end test</td><td>PR</td><td>Aug 20, 2026, 13:17 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#337 Rotate webhook signing keys</td><td>PR</td><td>Aug 21, 2026, 13:29 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>Direct deployment to Production</td><td>DIRECT_DEPLOY</td><td>Aug 25, 2026, 11:40 UTC</td><td>High</td><td>Gap</td><td>C</td><td>none</td><td>none</td></tr><tr><td>#167 Add dispute reason codes to ledger entries</td><td>PR</td><td>Aug 26, 2026, 13:20 UTC</td><td>High</td><td>Complete</td><td>B</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#539 Marketing banner for the Q4 launch</td><td>PR</td><td>Aug 27, 2026, 13:47 UTC</td><td>Low</td><td>Complete</td><td>B</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#338 Replace legacy FX rate client</td><td>PR</td><td>Aug 28, 2026, 12:25 UTC</td><td>High</td><td>Incomplete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#339 Add Apple Pay merchant domain verification</td><td>PR</td><td>Sep 2, 2026, 12:18 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#169 Deduplicate inbound settlement files</td><td>PR</td><td>Sep 3, 2026, 14:25 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#340 Enforce TLS 1.3 on the partner API</td><td>PR</td><td>Sep 9, 2026, 12:09 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#172 Generate the monthly close report</td><td>PR</td><td>Sep 10, 2026, 12:52 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#541 Update footer links and legal copy</td><td>PR</td><td>Sep 22, 2026, 14:09 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#543 Style guide: spacing tokens</td><td>PR</td><td>Sep 24, 2026, 12:42 UTC</td><td>Low</td><td>Controlled</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#545 Fix typo in the refund confirmation email</td><td>PR</td><td>Sep 24, 2026, 12:42 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#175 Tune ledger query indexes</td><td>PR</td><td>Sep 25, 2026, 14:25 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#547 Release notes page for 2026.09</td><td>PR</td><td>Sep 28, 2026, 11:57 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#548 Refactor theme tokens for dark mode</td><td>PR</td><td>Sep 29, 2026, 13:43 UTC</td><td>Low</td><td>Controlled</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#342 Add buy-now-pay-later provider adapter</td><td>PR</td><td>Sep 29, 2026, 15:04 UTC</td><td>High</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#549 Fix typo on the 404 page</td><td>PR</td><td>Sep 30, 2026, 12:17 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr><tr><td>#176 Extend audit log retention to 18 months</td><td>PR</td><td>Sep 30, 2026, 14:21 UTC</td><td>Low</td><td>Complete</td><td>A</td><td>Inferred from issue key</td><td>Demo data</td></tr></tbody></table>
+  <h3>Merged, not deployed</h3><table><thead><tr><th>Pull request</th><th>Repository</th><th>Merged at</th></tr></thead><tbody><tr><td><code>bitbucket:northwind/ledger-service#178</code></td><td>northwind/ledger-service</td><td>Sep 30, 2026, 13:55 UTC</td></tr><tr><td><code>bitbucket:northwind/payments-api#343</code></td><td>northwind/payments-api</td><td>Sep 30, 2026, 11:30 UTC</td></tr></tbody></table>
+</section>
+<footer>Generated by ChangeProof at Dec 20, 2026, 16:24 UTC. Policy version 2026.07. All times UTC. DEMO DATA, NOT EVIDENCE: 25 demo rows in this packet.</footer>
+</body>
+</html>

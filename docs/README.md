@@ -62,7 +62,9 @@ Open Rovo chat, choose **View all agents**, then **ChangeProof**, and ask, for e
 
 The same five tools are available to MCP clients once a site admin switches them on. In Atlassian Administration, open the organization's apps page, follow "Looking for your Marketplace and third-party apps?" to the site's Connected apps, choose **View app details** on ChangeProof, and click **Enable tools** under "Expose tools to MCP-compatible apps". Atlassian warns that this lets the app act on behalf of users; ChangeProof's tools only read.
 
-Server: `https://mcp.atlassian.com/forge/c23989ea-5b10-48ff-adc9-8bbb0697cf52`
+Server, if you installed from the links in [TRY.md](../TRY.md): `https://mcp.atlassian.com/forge/7e2b7ab8-6151-4992-90d3-05293da7fd90`
+
+Server, if you installed from the Atlassian Marketplace: `https://mcp.atlassian.com/forge/c23989ea-5b10-48ff-adc9-8bbb0697cf52`
 
 ## 7. Settings
 
