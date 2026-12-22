@@ -12,7 +12,7 @@ Questions: prasad@prasadtilloo.com. Privacy policy: https://gist.github.com/pras
 
 ## 1. Install and try it on demo data
 
-1. Install ChangeProof from the Atlassian Marketplace, then open **Apps > ChangeProof**. If the page says "ChangeProof is setting up", wait a few minutes; it sets up its storage after install and tries again by itself.
+1. Install ChangeProof from the Atlassian Marketplace or from the links in [TRY.md](../TRY.md), then open **Apps > ChangeProof**. If the page says "ChangeProof is setting up", wait a few minutes; it sets up its storage after install and tries again by itself.
 2. Click **How it works** at the top right for a short explanation.
 3. On the empty change ledger, click **Load demo data**. In about 30 seconds the ledger shows a finished quarter, Jul 1 to Sep 30, 2026, for Northwind Payments, a fictional fintech: 41 changes, 13 of them written by coding agents. Demo rows are labeled Demo everywhere, and the same rules that judge live events judge them.
 4. Click any row. The change detail shows the receipt, each check with its reason, and the source and time of every fact.
