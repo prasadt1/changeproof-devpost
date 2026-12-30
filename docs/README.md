@@ -2,7 +2,7 @@
 
 ChangeProof gives every production change a receipt: who asked for it in Jira, who wrote it (a person or a coding agent), who approved it independently, and when it reached production. Fixed rules decide every result; no AI model does.
 
-Questions: prasad@prasadtilloo.com. Privacy policy: https://gist.github.com/prasadt1/dff066e816df39aad480988957744ba9
+Questions: support@prasadtilloo.com. Privacy policy: https://gist.github.com/prasadt1/dff066e816df39aad480988957744ba9
 
 ## What it needs
 
